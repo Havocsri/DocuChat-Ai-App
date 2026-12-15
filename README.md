@@ -1,0 +1,21 @@
+## Backend Setup (app.js)
+
+The `app.js` file is the main entry point of the backend application.
+
+### Features
+
+- Creates an Express server.
+- Enables CORS for frontend communication.
+- Uses JSON middleware to handle request data.
+- Provides a test API route.
+- Starts the server on port 5000.
+
+### Run the Server
+npm run dev
+
+### Test API
+Open the following URL in your browser:
+http://localhost:5000
+
+
+
