@@ -19,6 +19,16 @@ The document controller handles PDF upload requests.
 - Handles upload errors using try-catch.
 - Sends appropriate status codes and error messages.
 
+## Multer Middleware
+Multer is used to handle file uploads in the backend.
+
+### Features
+- Uploads PDF files to the `uploads` folder.
+- Allows only PDF files.
+- Limits file size to 5MB.
+- Generates a unique filename using the current timestamp.
+- Stores uploaded file details in `req.file`.
+
 ### Run the Server
 npm run dev
 
