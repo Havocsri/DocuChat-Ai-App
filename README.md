@@ -29,6 +29,23 @@ Multer is used to handle file uploads in the backend.
 - Generates a unique filename using the current timestamp.
 - Stores uploaded file details in `req.file`.
 
+## Document Routes
+Document routes handle PDF upload API requests.
+
+### API Endpoint
+**POST** `/api/documents/upload`
+
+### Middleware
+- Uses Multer to receive PDF files.
+- Accepts a single file with the form-data key `document`.
+
+### Controller
+- Calls the `uploadDocument` controller after successful file upload.
+- Returns the upload status and filename.
+
+### Request Flow
+Postman → Document Routes → Multer Middleware → Document Controller → Response
+
 ### Run the Server
 npm run dev
 

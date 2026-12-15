@@ -1,12 +1,15 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-
+const documentRoutes = require("./routes/documentRoutes");
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// Document routes
+app.use("/api/documents", documentRoutes);
 
 // Test API
 app.get("/", (req, res) => {
