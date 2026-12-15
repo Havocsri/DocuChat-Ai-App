@@ -46,6 +46,16 @@ Document routes handle PDF upload API requests.
 ### Request Flow
 Postman → Document Routes → Multer Middleware → Document Controller → Response
 
+## PDF Text Extraction Service
+The PDF service extracts text from uploaded PDF files using the `pdf-parse` package.
+
+### Features
+- Reads uploaded PDF files using the Node.js File System module.
+- Converts PDF files into a buffer.
+- Extracts text using `pdf-parse`.
+- Handles PDF extraction errors using try-catch.
+
+
 ### Run the Server
 npm run dev
 

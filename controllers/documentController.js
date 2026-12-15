@@ -1,3 +1,4 @@
+const { extractPDF } = require("../services/pdfService");
 const uploadDocument = async (req, res) => {
     try {
         // Check if file is uploaded
@@ -8,10 +9,14 @@ const uploadDocument = async (req, res) => {
             });
         }
 
+          // Extract text from uploaded PDF
+        const extractedText = await extractPDF(req.file.path);
+
         res.status(200).json({
             success: true,
             message: "PDF uploaded successfully",
-            file: req.file.filename
+            file: req.file.filename,
+            text: extractedText
         });
 
     } catch (error) {
