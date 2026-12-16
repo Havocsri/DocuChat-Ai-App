@@ -71,6 +71,25 @@ Implemented text chunking using LangChain's `RecursiveCharacterTextSplitter`.
 **Purpose:**
 Text chunking helps divide large PDF content into smaller pieces before generating embeddings and storing them in the vector database.
 
+### Embedding Generation
+Implemented text embedding generation using Google Gemini and LangChain.
+
+**Package Installed:**
+- `@langchain/google-genai`
+
+**Model:**
+- `gemini-embedding-001`
+
+**Features:**
+- Converts text chunks into numerical vectors.
+- Uses Gemini API for embedding generation.
+- Generates embeddings for multiple text chunks.
+
+**Environment Variable:**
+- `GOOGLE_API_KEY`
+
+**Purpose:**
+Embeddings convert text into numerical vectors, which will be stored in Pinecone for similarity search.
 
 ### Run the Server
 npm run dev

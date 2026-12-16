@@ -1,5 +1,6 @@
 const { extractPDF } = require("../services/pdfService");
 const { splitTextIntoChunks } = require("../services/textService");
+const { generateEmbeddings } = require("../services/embeddingService");
 const uploadDocument = async (req, res) => {
     try {
         // Check if file is uploaded
@@ -16,15 +17,18 @@ const uploadDocument = async (req, res) => {
         // Split extracted text into chunks
         const chunks = await splitTextIntoChunks(extractedText);
 
+        // Generate embeddings for text chunks
+        const vectors = await generateEmbeddings(chunks);
         res.status(200).json({
             success: true,
             message: "PDF uploaded successfully",
             file: req.file.filename,
             text: extractedText,
             totalChunks: chunks.length,
-            chunks: chunks
+            chunks: chunks,
+            totalVectors: vectors.length,
         });
-
+        
     } catch (error) {
         console.error("Upload Error:", error.message);
 
