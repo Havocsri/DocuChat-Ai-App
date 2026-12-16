@@ -1,4 +1,5 @@
 const { extractPDF } = require("../services/pdfService");
+const { splitTextIntoChunks } = require("../services/textService");
 const uploadDocument = async (req, res) => {
     try {
         // Check if file is uploaded
@@ -12,11 +13,16 @@ const uploadDocument = async (req, res) => {
           // Extract text from uploaded PDF
         const extractedText = await extractPDF(req.file.path);
 
+        // Split extracted text into chunks
+        const chunks = await splitTextIntoChunks(extractedText);
+
         res.status(200).json({
             success: true,
             message: "PDF uploaded successfully",
             file: req.file.filename,
-            text: extractedText
+            text: extractedText,
+            totalChunks: chunks.length,
+            chunks: chunks
         });
 
     } catch (error) {

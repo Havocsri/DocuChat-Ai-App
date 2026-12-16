@@ -55,6 +55,19 @@ The PDF service extracts text from uploaded PDF files using the `pdf-parse` pack
 - Extracts text using `pdf-parse`.
 - Handles PDF extraction errors using try-catch.
 
+### Text Chunking
+Implemented text chunking using LangChain's `RecursiveCharacterTextSplitter`.
+
+**Package Installed:**
+- `@langchain/textsplitters`
+
+**Configuration:**
+- Chunk Size: 1000 characters
+- Chunk Overlap: 200 characters
+
+**Purpose:**
+Text chunking helps divide large PDF content into smaller pieces before generating embeddings and storing them in the vector database.
+
 
 ### Run the Server
 npm run dev
