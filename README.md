@@ -29,6 +29,9 @@ Multer is used to handle file uploads in the backend.
 - Generates a unique filename using the current timestamp.
 - Stores uploaded file details in `req.file`.
 
+## Multer Error Handling
+-Implemented error handling for PDF file uploads.
+
 ## Document Routes
 Document routes handle PDF upload API requests.
 

@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 const documentRoutes = require("./routes/documentRoutes");
+const errorMiddleware = require("./middlewere/errorMiddleware");
 const app = express();
 
 // Middleware
@@ -15,6 +16,9 @@ app.use("/api/documents", documentRoutes);
 app.get("/", (req, res) => {
     res.send("DocuChat API is running");
 });
+
+// Error handling middleware
+app.use(errorMiddleware);
 
 // Start server
 const PORT = process.env.PORT;
