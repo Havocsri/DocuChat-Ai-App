@@ -146,6 +146,26 @@ Question embeddings are used to search for relevant document chunks in Pinecone.
 
 <!------------------------------------------------------------------->
 
+### LLM Answer Generation
+- Implemented AI-powered answer generation using Google's Gemini model through LangChain.
+
+**Package Used:**
+- `@langchain/google-genai`
+
+**Model:**
+- `gemini-3.5-flash-lite`
+
+**Features:**
+- Generates answers using Gemini LLM.
+- Uses retrieved PDF content as context.
+- Answers questions based only on the provided document context.
+- Returns a predefined message when the answer is not available in the PDF.
+
+**Purpose:**
+- LLM generates clear and simple answers based on the relevant information retrieved from uploaded PDF documents.
+
+<!------------------------------------------------------------------->
+
 ### Run the Server
 npm run dev
 
