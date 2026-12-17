@@ -133,6 +133,19 @@ Question embeddings are used to search for relevant document chunks in Pinecone.
 
 <!------------------------------------------------------------------->
 
+### Pinecone Similarity Search
+- Implemented similarity search using Pinecone.
+
+**Features:**
+- Converts user questions into embeddings.
+- Searches for relevant document chunks in Pinecone.
+- Retrieves the top 3 matching text chunks.
+
+**Purpose:**
+- Similarity search retrieves relevant information from uploaded PDF documents based on user questions.
+
+<!------------------------------------------------------------------->
+
 ### Run the Server
 npm run dev
 
