@@ -119,6 +119,19 @@ Pinecone is used to store and retrieve text embeddings for document-based search
 - Stores document embeddings in Pinecone for future similarity search and retrieval.
 
 <!------------------------------------------------------------------->
+### Question Embedding
+- Implemented user question embedding generation using Google Gemini.
+
+**Features:**
+- Converts user questions into numerical vectors.
+- Uses `gemini-embedding-001` model.
+- Generates 3072-dimensional embeddings.
+- Uses LangChain `embedQuery()` method.
+
+**Purpose:**
+Question embeddings are used to search for relevant document chunks in Pinecone.
+
+<!------------------------------------------------------------------->
 
 ### Run the Server
 npm run dev
