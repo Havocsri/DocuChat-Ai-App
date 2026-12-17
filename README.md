@@ -112,6 +112,14 @@ Integrated Pinecone vector database into the project.
 Pinecone is used to store and retrieve text embeddings for document-based search.
 
 <!------------------------------------------------------------------->
+## Pinecone Vector Storage
+- Implemented vector storage using Pinecone.
+
+## Purpose:
+- Stores document embeddings in Pinecone for future similarity search and retrieval.
+
+<!------------------------------------------------------------------->
+
 ### Run the Server
 npm run dev
 

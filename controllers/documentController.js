@@ -1,6 +1,7 @@
 const { extractPDF } = require("../services/pdfService");
 const { splitTextIntoChunks } = require("../services/textService");
 const { generateEmbeddings } = require("../services/embeddingService");
+const { storeVectors } = require("../services/vectorService");
 const uploadDocument = async (req, res) => {
     try {
         // Check if file is uploaded
@@ -19,6 +20,11 @@ const uploadDocument = async (req, res) => {
 
         // Generate embeddings for text chunks
         const vectors = await generateEmbeddings(chunks);
+
+          // Store embeddings and text in Pinecone
+        const result = await storeVectors(chunks, vectors);
+
+
         res.status(200).json({
             success: true,
             message: "PDF uploaded successfully",
@@ -27,6 +33,7 @@ const uploadDocument = async (req, res) => {
             totalChunks: chunks.length,
             chunks: chunks,
             totalVectors: vectors.length,
+            storedVectors: result.upsertedCount
         });
         
     } catch (error) {
