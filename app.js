@@ -3,6 +3,7 @@ const cors = require("cors");
 require("dotenv").config();
 const documentRoutes = require("./routes/documentRoutes");
 const errorMiddleware = require("./middlewere/errorMiddleware");
+const pineconeIndex = require("./config/pinecone");
 const app = express();
 
 // Middleware
@@ -23,6 +24,13 @@ app.use(errorMiddleware);
 // Start server
 const PORT = process.env.PORT;
 
-app.listen(PORT, () => {
+app.listen(PORT, async() => {
     console.log(`Server running on port ${PORT}`);
+     try {
+        await pineconeIndex.describeIndexStats();
+
+        console.log("Pinecone Connected Successfully!");
+    } catch (error) {
+        console.error("Pinecone Connection Failed:", error.message);
+    }
 });

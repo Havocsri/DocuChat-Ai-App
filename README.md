@@ -3,7 +3,6 @@
 The `app.js` file is the main entry point of the backend application.
 
 ### Features
-
 - Creates an Express server.
 - Enables CORS for frontend communication.
 - Uses JSON middleware to handle request data.
@@ -19,6 +18,8 @@ The document controller handles PDF upload requests.
 - Handles upload errors using try-catch.
 - Sends appropriate status codes and error messages.
 
+<!------------------------------------------------------------------->
+
 ## Multer Middleware
 Multer is used to handle file uploads in the backend.
 
@@ -31,6 +32,8 @@ Multer is used to handle file uploads in the backend.
 
 ## Multer Error Handling
 -Implemented error handling for PDF file uploads.
+
+<!------------------------------------------------------------------->
 
 ## Document Routes
 Document routes handle PDF upload API requests.
@@ -48,6 +51,8 @@ Document routes handle PDF upload API requests.
 
 ### Request Flow
 Postman → Document Routes → Multer Middleware → Document Controller → Response
+
+<!------------------------------------------------------------------->
 
 ## PDF Text Extraction Service
 The PDF service extracts text from uploaded PDF files using the `pdf-parse` package.
@@ -71,6 +76,8 @@ Implemented text chunking using LangChain's `RecursiveCharacterTextSplitter`.
 **Purpose:**
 Text chunking helps divide large PDF content into smaller pieces before generating embeddings and storing them in the vector database.
 
+<!------------------------------------------------------------------->
+
 ### Embedding Generation
 Implemented text embedding generation using Google Gemini and LangChain.
 
@@ -91,6 +98,20 @@ Implemented text embedding generation using Google Gemini and LangChain.
 **Purpose:**
 Embeddings convert text into numerical vectors, which will be stored in Pinecone for similarity search.
 
+<!------------------------------------------------------------------->
+
+### Pinecone Setup
+Integrated Pinecone vector database into the project.
+
+**Features:**
+- Created a Pinecone index.
+- Configured Pinecone connection.
+- Added connection status check on server startup.
+
+**Purpose:**
+Pinecone is used to store and retrieve text embeddings for document-based search.
+
+<!------------------------------------------------------------------->
 ### Run the Server
 npm run dev
 
