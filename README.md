@@ -166,6 +166,27 @@ Question embeddings are used to search for relevant document chunks in Pinecone.
 
 <!------------------------------------------------------------------->
 
+### Chat Controller and Routes
+
+Implemented the PDF question-answering API by connecting the embedding, Pinecone search, and Gemini LLM services.
+
+**Features:**
+- Accepts user questions through an API endpoint.
+- Generates embeddings for user questions.
+- Retrieves relevant text chunks from Pinecone.
+- Passes the retrieved context to Gemini LLM.
+- Generates answers based on uploaded PDF content.
+- Validates empty questions.
+- Returns the generated answer as a JSON response.
+
+**API Endpoint:**
+`POST /api/chat/ask`
+
+**Purpose:**
+- Connects all RAG components to provide answers to user questions based on uploaded PDF documents.
+
+<!------------------------------------------------------------------->
+
 ### Run the Server
 npm run dev
 

@@ -4,6 +4,7 @@ require("dotenv").config();
 const documentRoutes = require("./routes/documentRoutes");
 const errorMiddleware = require("./middlewere/errorMiddleware");
 const pineconeIndex = require("./config/pinecone");
+const chatRoutes = require("./routes/chatRoutes");
 const app = express();
 
 // Middleware
@@ -12,6 +13,7 @@ app.use(express.json());
 
 // Document routes
 app.use("/api/documents", documentRoutes);
+app.use("/api/chat", chatRoutes);
 
 // Test API
 app.get("/", (req, res) => {
