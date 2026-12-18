@@ -63,7 +63,7 @@ const uploadDocument = async (req, res) => {
 
         res.status(500).json({
             success: false,
-            message: "Something went wrong while uploading the file"
+            message: error.message
         });
     }
 };

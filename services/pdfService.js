@@ -10,6 +10,11 @@ const extractPDF = async (filePath) => {
         // Extract text from PDF
         const pdfData = await pdfParse(pdfBuffer);
 
+          // Check if PDF is empty
+        if (!pdfData.text || !pdfData.text.trim()) {
+            throw new Error("PDF is empty");
+        }
+
         return pdfData.text;
 
     } catch (error) {

@@ -239,6 +239,13 @@ Implemented the PDF question-answering API by connecting the embedding, Pinecone
 
 <!------------------------------------------------------------------->
 
+### Error Handling & PDF Validation
+- Added invalid JSON handling.
+- Added Multer error handling.
+- Added empty and corrupted PDF validation.
+
+<!------------------------------------------------------------------->
+
 ### Run the Server
 npm run dev
 
