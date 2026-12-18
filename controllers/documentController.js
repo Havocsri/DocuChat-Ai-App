@@ -1,19 +1,32 @@
+const { randomUUID } = require("crypto");
+
 const { extractPDF } = require("../services/pdfService");
 const { splitTextIntoChunks } = require("../services/textService");
 const { generateEmbeddings } = require("../services/embeddingService");
 const { storeVectors } = require("../services/vectorService");
+
+// Upload multiple PDF documents
 const uploadDocument = async (req, res) => {
     try {
+
         // Check if file is uploaded
-        if (!req.file) {
+        if (!req.files || req.files.length === 0) {
             return res.status(400).json({
                 success: false,
                 message: "Please upload a PDF file"
             });
         }
 
-          // Extract text from uploaded PDF
-        const extractedText = await extractPDF(req.file.path);
+        const uploadedDocuments = [];
+
+        // Process each uploaded PDF
+        for (const file of req.files) {
+
+            // Generate unique document ID
+            const documentId = randomUUID();
+
+            // Extract text from uploaded PDF
+            const extractedText = await extractPDF(file.path);
 
         // Split extracted text into chunks
         const chunks = await splitTextIntoChunks(extractedText);
@@ -21,21 +34,30 @@ const uploadDocument = async (req, res) => {
         // Generate embeddings for text chunks
         const vectors = await generateEmbeddings(chunks);
 
-          // Store embeddings and text in Pinecone
-        const result = await storeVectors(chunks, vectors);
+            // Store vectors in separate namespace
+            const result = await storeVectors(
+                chunks,
+                vectors,
+                documentId
+            );
 
+            // Save uploaded document details
+            uploadedDocuments.push({
+                documentId,
+                file: file.filename,
+                totalChunks: chunks.length,
+                totalVectors: vectors.length,
+                storedVectors: result.upsertedCount
+            });
+        }
 
         res.status(200).json({
             success: true,
-            message: "PDF uploaded successfully",
-            file: req.file.filename,
-            text: extractedText,
-            totalChunks: chunks.length,
-            chunks: chunks,
-            totalVectors: vectors.length,
-            storedVectors: result.upsertedCount
+            message: "PDFs uploaded successfully",
+            totalDocuments: uploadedDocuments.length,
+            documents: uploadedDocuments
         });
-        
+
     } catch (error) {
         console.error("Upload Error:", error.message);
 

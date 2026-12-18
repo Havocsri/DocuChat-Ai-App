@@ -1,7 +1,7 @@
 const pineconeIndex = require("../config/pinecone");
 
 // Store text chunks and embeddings in Pinecone
-const storeVectors = async (chunks, vectors) => {
+const storeVectors = async (chunks, vectors,documentId) => {
     try {
 
         // Create documents for Pinecone
@@ -11,8 +11,11 @@ const storeVectors = async (chunks, vectors) => {
             text: chunk
         }));
 
+         // Select namespace using document ID
+        const documentIndex = pineconeIndex.namespace(documentId);
+
         // Store documents in Pinecone
-        const response = await pineconeIndex.documents.upsert({
+        const response = await documentIndex.documents.upsert({
             documents: documents
         });
 

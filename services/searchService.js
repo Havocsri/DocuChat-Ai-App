@@ -1,11 +1,14 @@
 const pineconeIndex = require("../config/pinecone");
 
 // Search relevant chunks in Pinecone
-const searchSimilarChunks = async (vector) => {
+const searchSimilarChunks = async (vector, documentId) => {
     try {
 
+         // Select namespace using document ID
+        const documentIndex = pineconeIndex.namespace(documentId);
+
         // Search using question embedding
-        const results = await pineconeIndex.documents.search({
+        const results = await documentIndex.documents.search({
             scoreBy: [
                 {
                     type: "dense_vector",

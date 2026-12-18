@@ -7,7 +7,7 @@ const askQuestion = async (req, res) => {
     try {
 
         // Get question from request body
-        const { question } = req.body;
+        const { question, documentId , documentIds } = req.body;
 
         // Check if question is provided
         if (!question || !question.trim()) {
@@ -17,15 +17,40 @@ const askQuestion = async (req, res) => {
             });
         }
 
+         // Support both single and multiple documents
+        const selectedDocuments = Array.isArray(documentIds)
+             ? documentIds : (documentId ? [documentId] : []);
+
+        if (selectedDocuments.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide document IDs"
+            });
+        }
+
         // Convert question into embedding
         const vector = await generateQuestionEmbedding(question);
 
-        // Search relevant chunks in Pinecone
-        const results = await searchSimilarChunks(vector);
 
-        // Extract text from search results
-        const context = results
-            .map((result) => result.text)
+        // Search in all selected documents
+        let allResults = [];
+
+        for (const id of selectedDocuments) {
+            const results = await searchSimilarChunks(vector, id);
+            allResults = allResults.concat(results || []);
+        }
+
+        if (allResults.length === 0) {
+            return res.status(200).json({
+                success: true,
+                question,
+                answer: "Information not found in the uploaded documents."
+            });
+        }
+
+       // Combine content from all documents
+        const context = allResults
+            .map((result, index) => `Document Content ${index + 1}:\n${result.text}`)
             .filter(Boolean)
             .join("\n\n");
 

@@ -6,6 +6,6 @@ const upload = require("../middlewere/uploadMiddleware");
 const router = express.Router();
 
 // Upload a PDF document
-router.post("/upload", upload.single("document"), uploadDocument);
+router.post("/upload", upload.array("document", 5), uploadDocument);
 
 module.exports = router;

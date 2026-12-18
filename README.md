@@ -186,6 +186,58 @@ Implemented the PDF question-answering API by connecting the embedding, Pinecone
 - Connects all RAG components to provide answers to user questions based on uploaded PDF documents.
 
 <!------------------------------------------------------------------->
+### Multiple PDF Upload and Document Isolation
+- Implemented multiple PDF upload and document isolation using Pinecone namespaces.
+
+**Features:**
+- Supports uploading up to 5 PDF files in a single request.
+- Generates a unique document ID for each uploaded PDF.
+- Extracts and splits text from each PDF.
+- Generates embeddings for each document.
+- Stores document chunks in separate Pinecone namespaces.
+- Supports asking questions from a single PDF.
+- Supports asking questions using multiple PDFs together.
+- Retrieves relevant content from selected documents and combines it to generate answers.
+
+**PDF Upload API:**
+`POST /api/documents/upload`
+
+**Upload Configuration:**
+- Maximum Files: 5
+- File Type: PDF
+- Form-data Key: `document`
+
+**Chat API:**
+`POST /api/chat/ask`
+
+**Single PDF Request Body:**
+```json
+{
+  "question": "When was the certificate completed?",
+  "documentId": "your-document-id"
+}
+```
+
+**Multiple PDF Request Body:**
+```json
+{
+  "question": "What is the difference between JavaScript and React JS?",
+  "documentIds": [
+    "first-document-id",
+    "second-document-id"
+  ]
+}
+```
+
+**Files Updated:**
+- `documentRoutes.js`
+- `documentController.js`
+- `vectorService.js`
+- `searchService.js`
+- `chatController.js`
+
+
+<!------------------------------------------------------------------->
 
 ### Run the Server
 npm run dev
