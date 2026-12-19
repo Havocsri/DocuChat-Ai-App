@@ -246,6 +246,18 @@ Implemented the PDF question-answering API by connecting the embedding, Pinecone
 
 <!------------------------------------------------------------------->
 
+## PDF Text Extraction
+
+- Updated `pdf-parse` to version `2.4.5`.
+- Used the `PDFParse` class to extract text from PDF files.
+- Added proper parser cleanup using `destroy()`.
+- Added error handling for PDF extraction.
+
+<!------------------------------------------------------------------->
+
+### Install Dependencies
+npm install
+
 ### Run the Server
 npm run dev
 

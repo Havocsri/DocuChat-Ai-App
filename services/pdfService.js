@@ -1,14 +1,18 @@
 const fs = require("fs");
-const pdfParse = require("pdf-parse");
+const { PDFParse } = require("pdf-parse");
 
 // Extract text from PDF
 const extractPDF = async (filePath) => {
+    let parser;
     try {
         // Read the uploaded PDF file
         const pdfBuffer = fs.readFileSync(filePath);
 
-        // Extract text from PDF
-        const pdfData = await pdfParse(pdfBuffer);
+         // Create PDF parser
+        parser = new PDFParse({ data: pdfBuffer });
+
+        // Extract text
+        const pdfData = await parser.getText();
 
           // Check if PDF is empty
         if (!pdfData.text || !pdfData.text.trim()) {
@@ -18,8 +22,13 @@ const extractPDF = async (filePath) => {
         return pdfData.text;
 
     } catch (error) {
-        console.error("PDF Extraction Error:", error.message);
+        console.error("PDF Extraction Error:",  filePath,error.message);
         throw error;
+        
+    } finally {
+        if (parser) {
+            await parser.destroy();
+        }
     }
 };
 
