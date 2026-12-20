@@ -4,6 +4,9 @@ const { extractPDF } = require("../services/pdfService");
 const { splitTextIntoChunks } = require("../services/textService");
 const { generateEmbeddings } = require("../services/embeddingService");
 const { storeVectors } = require("../services/vectorService");
+const fs = require("fs");
+const path = require("path");
+const { deleteDocumentVectors } = require("../services/vectorService");
 
 // Upload multiple PDF documents
 const uploadDocument = async (req, res) => {
@@ -68,4 +71,31 @@ const uploadDocument = async (req, res) => {
     }
 };
 
-module.exports = { uploadDocument };
+// Delete PDF document
+const deleteDocument = async (req, res) => {
+    try {
+        const { documentId } = req.params;
+        const { file } = req.body || {};
+
+        // Delete vectors from Pinecone
+        await deleteDocumentVectors(documentId);
+
+        // Delete PDF file
+        fs.unlinkSync(path.join(__dirname, "../uploads", file));
+
+        res.status(200).json({
+            success: true,
+            message: "Document deleted successfully"
+        });
+
+    } catch (error) {
+        console.error("Delete Error:", error.message);
+
+        res.status(500).json({
+            success: false,
+            message: "Unable to delete document"
+        });
+    }
+};
+
+module.exports = { uploadDocument , deleteDocument};

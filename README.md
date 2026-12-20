@@ -2,6 +2,7 @@
 
 The `app.js` file is the main entry point of the backend application.
 
+![alt text](image.png)
 ### Features
 - Creates an Express server.
 - Enables CORS for frontend communication.
@@ -252,6 +253,53 @@ Implemented the PDF question-answering API by connecting the embedding, Pinecone
 - Used the `PDFParse` class to extract text from PDF files.
 - Added proper parser cleanup using `destroy()`.
 - Added error handling for PDF extraction.
+
+<!------------------------------------------------------------------->
+
+## Delete PDF Documents
+- Implemented PDF document deletion functionality.
+
+## API Endpoint
+- DELETE /api/documents/:documentId
+
+## Functionality
+- Deletes document vectors from the corresponding Pinecone namespace.
+- Deletes the uploaded PDF from the backend uploads folder.
+- Uses the document ID to identify the document.
+- Returns a success response after deletion.
+
+## Backend Services
+- deleteDocumentVectors() – Deletes all vectors belonging to a document from Pinecone.
+- deleteDocument() – Handles the document deletion request.
+- Document DELETE route – Handles DELETE requests using the document ID.
+
+<!------------------------------------------------------------------->
+
+## Tech Stack
+- Node.js
+- Express.js
+- JavaScript
+- LangChain
+- Google Gemini API
+- Gemini Embeddings (gemini-embedding-001)
+- Pinecone Vector Database
+- Multer
+- PDF Parser
+
+<!------------------------------------------------------------------->
+
+ ## Module	                           Responsibility
+Config                              Pinecone connection
+Middleware                        	File upload and error handling
+Routes	                            API endpoint management
+Controllers                        	Handle API requests
+PDF Service                        	Extract PDF text
+Text Service	                      Split text into chunks
+Embedding Service	                  Generate document embeddings
+Vector Service	                    Store and delete vectors
+Query Service	                      Generate question embeddings
+Search Service	                    Retrieve relevant chunks
+LLM Service	                        Generate AI answers
 
 <!------------------------------------------------------------------->
 

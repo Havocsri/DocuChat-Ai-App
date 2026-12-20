@@ -27,4 +27,24 @@ const storeVectors = async (chunks, vectors,documentId) => {
     }
 };
 
-module.exports = { storeVectors };
+// Delete document and its vectors from Pinecone
+const deleteDocumentVectors = async (documentId) => {
+    try {
+
+        // Select namespace using document ID
+        const documentIndex = pineconeIndex.namespace(documentId);
+
+        // Delete all documents in this namespace
+        await documentIndex.documents.delete({
+            deleteAll: true
+        });
+
+        return true;
+
+    } catch (error) {
+        console.error("Vector Delete Error:", error.message);
+        throw error;
+    }
+};
+
+module.exports = { storeVectors ,deleteDocumentVectors};

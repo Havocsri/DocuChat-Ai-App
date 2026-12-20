@@ -13,23 +13,22 @@ const generateAnswer = async (question, context) => {
 
         // Create prompt for Gemini
         const prompt = `
-You are a helpful AI assistant that answers questions from uploaded PDF documents.
+             You are a helpful AI assistant that answers questions from uploaded PDF documents.
 
-Instructions:
-- Answer only using the provided document context.
-- Do not use your general knowledge.
-- If the answer is not available in the context, reply:
-  "Information not found in the uploaded document."
-- Give clear and simple answers.
+            Instructions:
+              - Answer only using the provided document context.
+              - Do not use your general knowledge.
+              - If the answer is not available in the context, reply:
+                 "Information not found in the uploaded document."
+              - Give clear and simple answers.
 
-Document Context:
-${context}
+            Document Context:
+            ${context}
 
-User Question:
-${question}
+             User Question:
+            ${question}
 
-Answer:
-`;
+           Answer:`;
 
         // Generate response using Gemini
         const response = await model.invoke(prompt);
