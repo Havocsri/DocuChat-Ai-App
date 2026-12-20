@@ -8,7 +8,15 @@ const chatRoutes = require("./routes/chatRoutes");
 const app = express();
 
 // Middleware
-app.use(cors());
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://docuchat-frontend.netlify.app"
+]; 
+
+app.use(cors({
+        origin: allowedOrigins,
+        credentials: true,
+    }));
 app.use(express.json());
 
 // Document routes
