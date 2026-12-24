@@ -10,8 +10,9 @@ const { deleteDocumentVectors } = require("../services/vectorService");
 
 // Upload multiple PDF documents
 const uploadDocument = async (req, res) => {
+     let currentStep = "Starting upload";
     try {
-
+          console.log("Upload request received");
         // Check if file is uploaded
         if (!req.files || req.files.length === 0) {
             return res.status(400).json({
@@ -27,16 +28,16 @@ const uploadDocument = async (req, res) => {
 
             // Generate unique document ID
             const documentId = randomUUID();
-
+             currentStep = "PDF text extraction";
             // Extract text from uploaded PDF
             const extractedText = await extractPDF(file.path);
-
+          currentStep = "Text splitting";
         // Split extracted text into chunks
         const chunks = await splitTextIntoChunks(extractedText);
-
+        currentStep = "Gemini embeddings";
         // Generate embeddings for text chunks
         const vectors = await generateEmbeddings(chunks);
-
+             currentStep = "Pinecone vector storage";
             // Store vectors in separate namespace
             const result = await storeVectors(
                 chunks,
@@ -63,6 +64,8 @@ const uploadDocument = async (req, res) => {
 
     } catch (error) {
         console.error("Upload Error:", error.message);
+         console.error("Upload failed at:", currentStep);
+         console.error("Full error:", error);
 
         res.status(500).json({
             success: false,
