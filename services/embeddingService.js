@@ -9,6 +9,18 @@ const embeddings = new GoogleGenerativeAIEmbeddings({
 const generateEmbeddings = async (chunks) => {
     try {
         const vectors = await embeddings.embedDocuments(chunks);
+        
+         // Check generated embeddings
+        if (!vectors || vectors.length !== chunks.length) {
+            throw new Error("Embedding count mismatch");
+        }
+
+        // Check vector dimension
+        for (const vector of vectors) {
+            if (!vector || vector.length !== 3072) {
+                throw new Error("Invalid embedding dimension");
+            }
+        }
 
         return vectors;
 

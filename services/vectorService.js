@@ -1,25 +1,47 @@
 const pineconeIndex = require("../config/pinecone");
 
 // Store text chunks and embeddings in Pinecone
-const storeVectors = async (chunks, vectors,documentId) => {
+// Store text chunks and embeddings in Pinecone
+const storeVectors = async (chunks, vectors, documentId) => {
     try {
+        // Check embeddings
+        if (!vectors || vectors.length !== chunks.length) {
+            throw new Error("Invalid embeddings generated");
+        }
 
         // Create documents for Pinecone
-        const documents = chunks.map((chunk, index) => ({
-            _id: `chunk-${Date.now()}-${index}`,
-            embedding: vectors[index],
-            text: chunk
-        }));
+        const documents = chunks.map((chunk, index) => {
 
-         // Select namespace using document ID
-        const documentIndex = pineconeIndex.namespace(documentId);
+            if (!vectors[index] || vectors[index].length !== 3072) {
+                throw new Error(`Invalid vector at index ${index}`);
+            }
 
-        // Store documents in Pinecone
-        const response = await documentIndex.documents.upsert({
-            documents: documents
+            return {
+                _id: `chunk-${Date.now()}-${index}`,
+                embedding: vectors[index],
+                text: chunk
+            };
         });
 
-        return response;
+        // Select namespace using document ID
+        const documentIndex = pineconeIndex.namespace(documentId);
+
+        // Store documents in batches of 50
+        const batchSize = 50;
+        let totalStored = 0;
+
+        for (let i = 0; i < documents.length; i += batchSize) {
+
+            const batch = documents.slice(i, i + batchSize);
+
+            const response = await documentIndex.documents.upsert({
+                documents: batch
+            });
+
+            totalStored += response.upsertedCount || batch.length;
+        }
+
+        return { upsertedCount: totalStored };
 
     } catch (error) {
         console.error("Vector Storage Error:", error.message);
