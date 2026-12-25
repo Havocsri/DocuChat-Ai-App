@@ -7,6 +7,9 @@ const pineconeIndex = require("./config/pinecone");
 const chatRoutes = require("./routes/chatRoutes");
 const app = express();
 
+// Render runs Express behind one proxy.
+app.set("trust proxy", 1);
+
 // Middleware
 const allowedOrigins = [
     "http://localhost:5173",

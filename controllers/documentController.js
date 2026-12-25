@@ -31,6 +31,7 @@ const uploadDocument = async (req, res) => {
              currentStep = "PDF text extraction";
             // Extract text from uploaded PDF
             const extractedText = await extractPDF(file.path);
+
           currentStep = "Text splitting";
         // Split extracted text into chunks
         const chunks = await splitTextIntoChunks(extractedText);
@@ -55,50 +56,48 @@ const uploadDocument = async (req, res) => {
             });
         }
 
-        res.status(200).json({
-            success: true,
-            message: "PDFs uploaded successfully",
-            totalDocuments: uploadedDocuments.length,
-            documents: uploadedDocuments
-        });
+    res.status(200).json({
+      success: true,
+      message: "PDFs uploaded successfully",
+      totalDocuments: uploadedDocuments.length,
+      documents: uploadedDocuments,
+    });
+  } catch (error) {
+    console.error("Upload Error:", error.message);
+    console.error("Upload failed at:", currentStep);
+    console.error("Full error:", error);
 
-    } catch (error) {
-        console.error("Upload Error:", error.message);
-         console.error("Upload failed at:", currentStep);
-         console.error("Full error:", error);
-
-        res.status(500).json({
-            success: false,
-            message: error.message
-        });
-    }
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
 };
 
 // Delete PDF document
 const deleteDocument = async (req, res) => {
-    try {
-        const { documentId } = req.params;
-        const { file } = req.body || {};
+  try {
+    const { documentId } = req.params;
+    const { file } = req.body || {};
 
-        // Delete vectors from Pinecone
-        await deleteDocumentVectors(documentId);
+    // Delete vectors from Pinecone
+    await deleteDocumentVectors(documentId);
 
-        // Delete PDF file
-        fs.unlinkSync(path.join(__dirname, "../uploads", file));
+    // Delete PDF file
+    fs.unlinkSync(path.join(__dirname, "../uploads", file));
 
-        res.status(200).json({
-            success: true,
-            message: "Document deleted successfully"
-        });
+    res.status(200).json({
+      success: true,
+      message: "Document deleted successfully",
+    });
+  } catch (error) {
+    console.error("Delete Error:", error.message);
 
-    } catch (error) {
-        console.error("Delete Error:", error.message);
-
-        res.status(500).json({
-            success: false,
-            message: "Unable to delete document"
-        });
-    }
+    res.status(500).json({
+      success: false,
+      message: "Unable to delete document",
+    });
+  }
 };
 
-module.exports = { uploadDocument , deleteDocument};
+module.exports = { uploadDocument, deleteDocument };
