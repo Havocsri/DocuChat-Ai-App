@@ -19,6 +19,13 @@ const errorMiddleware = (err, req, res, next) => {
                 message: "File size should not exceed 5MB"
             });
         }
+
+        if (err.code === "LIMIT_UNEXPECTED_FILE") {
+            return res.status(400).json({
+                success: false,
+                message: 'Upload up to 5 PDF files using the "document" field'
+            });
+        }
     }
 
     // Handle file type errors
