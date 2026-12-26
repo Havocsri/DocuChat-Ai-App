@@ -11,15 +11,11 @@ const app = express();
 app.set("trust proxy", 1);
 
 // Middleware
-const allowedOrigins = [
-    "http://localhost:5173",
-    "https://docuchat-frontend.netlify.app"
-]; 
-
 app.use(cors({
-        origin: allowedOrigins,
+        origin: [ "http://localhost:5173","https://docuchat-frontend.netlify.app"],
         credentials: true,
-    }));
+}));
+    
 app.use(express.json());
 
 // Document routes
