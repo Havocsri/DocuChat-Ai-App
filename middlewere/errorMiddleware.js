@@ -1,7 +1,7 @@
 const multer = require("multer");
 
 const errorMiddleware = (err, req, res, next) => {
-
+    
     // Handle invalid JSON errors
       if (err instanceof SyntaxError) {
         return res.status(400).json({
@@ -9,7 +9,7 @@ const errorMiddleware = (err, req, res, next) => {
         message: "Invalid JSON format"
     });
 }
-    
+
     // Check Multer errors
     if (err instanceof multer.MulterError) {
 
