@@ -130,6 +130,8 @@ Implemented text embedding generation using Google Gemini and LangChain.
 **Purpose:**
 Embeddings convert text into numerical vectors, which will be stored in Pinecone for similarity search.
 
+**Note:** The Gemini free tier allows up to 1,000 embedding requests per day. If the limit is reached, wait for it to reset.
+
 <!------------------------------------------------------------------->
 
 ### Pinecone Setup
