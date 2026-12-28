@@ -12,8 +12,8 @@ app.set("trust proxy", 1);
 
 // Middleware
 app.use(cors({
-        origin: [ "http://localhost:5173","https://docuchat-frontend.netlify.app"],
-        credentials: true,
+    origin: "https://docuchat-frontend.netlify.app",
+    credentials: true,
 }));
     
 app.use(express.json());
