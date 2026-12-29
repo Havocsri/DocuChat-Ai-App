@@ -1,7 +1,7 @@
 const pineconeIndex = require("../config/pinecone");
 
 // Store text chunks and embeddings in Pinecone
-// Store text chunks and embeddings in Pinecone
+
 const storeVectors = async (chunks, vectors, documentId) => {
     try {
         // Check embeddings

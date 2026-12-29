@@ -37,6 +37,7 @@ const errorMiddleware = (err, req, res, next) => {
     }
 
     // Handle other errors
+    console.error("Error:", err);
     res.status(500).json({
         success: false,
         message: "Something went wrong"

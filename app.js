@@ -10,9 +10,9 @@ const app = express();
 // Render runs Express behind one proxy.
 app.set("trust proxy", 1);
 
-// Middleware
+// Middleware http://localhost:5173
 app.use(cors({
-    origin: "https://docuchat-frontend.netlify.app",
+    origin:"https://docuchat-frontend-bxyc.netlify.app",
     credentials: true,
 }));
     
@@ -31,7 +31,7 @@ app.get("/", (req, res) => {
 app.use(errorMiddleware);
 
 // Start server
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, async() => {
     console.log(`Server running on port ${PORT}`);
