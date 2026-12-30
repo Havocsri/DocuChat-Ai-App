@@ -14,6 +14,8 @@ app.set("trust proxy", 1);
 app.use(cors({
     origin:"https://docuchat-frontend-bxyc.netlify.app",
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type"]
 }));
     
 app.use(express.json());
