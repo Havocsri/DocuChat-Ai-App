@@ -31,14 +31,23 @@ const askQuestion = async (req, res) => {
         // Convert question into embedding
         const vector = await generateQuestionEmbedding(question);
 
-
         // Search in all selected documents
         let allResults = [];
 
-        for (const id of selectedDocuments) {
-            const results = await searchSimilarChunks(vector, id);
-            allResults = allResults.concat(results || []);
+    // Label each result with the PDF it come from
+    for (let i = 0; i < selectedDocuments.length; i++) {
+      const documentId = selectedDocuments[i];
+      const results = await searchSimilarChunks(vector, documentId);
+
+      if (results) {
+        for (const result of results) {
+          allResults.push({
+            source: "PDF " + (i + 1),
+            text: result.text,
+          });
         }
+      }
+    }
 
         if (allResults.length === 0) {
             return res.status(200).json({
@@ -49,10 +58,11 @@ const askQuestion = async (req, res) => {
         }
 
        // Combine content from all documents
-        const context = allResults
-            .map((result, index) => `Document Content ${index + 1}:\n${result.text}`)
-            .filter(Boolean)
-            .join("\n\n");
+    let context = "";
+
+    for (const result of allResults) {
+      context += result.source + ":\n" + result.text + "\n\n";
+    }
 
         // Generate answer using PDF context
         const answer = await generateAnswer(question, context);

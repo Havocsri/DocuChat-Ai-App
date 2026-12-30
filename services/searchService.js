@@ -16,7 +16,7 @@ const searchSimilarChunks = async (vector, documentId) => {
                     values: vector
                 }
             ],
-            topK: 3,
+            topK: 8,
             includeFields: ["text"]
         });
 

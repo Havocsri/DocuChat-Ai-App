@@ -10,7 +10,6 @@ const model = new ChatGoogleGenerativeAI({
 // Generate answer using PDF context
 const generateAnswer = async (question, context) => {
     try {
-
         // Create prompt for Gemini
         const prompt = `
              You are a helpful AI assistant that answers questions from uploaded PDF documents.
@@ -32,6 +31,11 @@ const generateAnswer = async (question, context) => {
 
         // Generate response using Gemini
         const response = await model.invoke(prompt);
+
+    // Convert Gemini's response to a plain text string.
+    if (Array.isArray(response.content)) {
+      return response.content.map((item) => item.text || "").join("");
+    }
 
         return response.content;
 

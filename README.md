@@ -183,7 +183,7 @@ Question embeddings are used to search for relevant document chunks in Pinecone.
 
 - Converts user questions into embeddings.
 - Searches for relevant document chunks in Pinecone.
-- Retrieves the top 3 matching text chunks.
+- Retrieves the top 8 matching text chunks.
 
 **Purpose:**
 
@@ -361,6 +361,10 @@ Vector Service Store and delete vectors
 Query Service Generate question embeddings
 Search Service Retrieve relevant chunks
 LLM Service Generate AI answers
+
+## PDF Chat Updates
+- Labels each result with its PDF number, such as PDF 1 or PDF 2.
+- Sends the Gemini answer to the frontend as plain text.
 
 <!------------------------------------------------------------------->
 
